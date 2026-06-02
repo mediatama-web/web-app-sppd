@@ -1,0 +1,81 @@
+@extends('tampilan.admin')
+
+@section('title', 'Pegawai')
+
+@section('admin')
+    <div class="content-wrapper">
+
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1><i class="fas fa-users"></i> Pegawai</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="{{ url('home') }}">Home</a></li>
+                            <li class="breadcrumb-item active">Pegawai</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="content">
+            <!-- Default box -->
+            <a href="{{ route('pegawai_tambah') }}" class="btn btn-sm btn-success mb-2"><i class="fas fa-plus"></i> Tambah
+                Data</a>
+
+            <div class="card card-primary card-outline">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="example1">
+                            <thead>
+                                <tr style="background-color:red;" class="text-center">
+                                    <th style="color: white;">No.</th>
+                                    <th style="color: white;">Nama SKPD</th>
+                                    <th style="color: white;">Nama Lengkap</th>
+                                    <th style="color: white;">Nip</th>
+                                    <th style="color: white;">Jabatan</th>
+                                    <th style="color: white;">Golongan</th>
+                                    <th style="color: white;">Pangkat</th>
+                                    <!-- <th>Unit</th> -->
+                                    <th style="color: white;">Tingkat Biaya</th>
+                                    <th style="color: white;">Foto</th>
+                                    <th style="color: white;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($index as $i)
+                                    <tr class="text-center">
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $i->nama_skpd }}</td>
+                                        <td>{{ $i->nama_lengkap }}</td>
+                                        <td>{{ $i->nip }}</td>
+                                        <td>{{ $i->jabatan }}</td>
+                                        <td>{{ $i->golongan }}</td>
+                                        <td>{{ $i->pangkat }}</td>
+                                        <!-- <td>{{ $i->user_tipe }}</td> -->
+                                        <td>{{ $i->tingkat_biaya }}</td>
+                                        <td><img src="{{ url('gambar/', $i->foto) }}" width="25%"></td>
+                                        <td>
+                                            <a href="{{ route('pegawai_edit', $i->id) }}"
+                                                class="btn btn-block btn-info mb-2"><i class="fas fa-edit"></i> <br>
+                                                Edit</a>
+                                            <form action="{{ route('pegawai_delete', $i->id) }}" method="post">
+                                                @method('delete')
+                                                @csrf
+                                                <button class="btn btn-block btn-danger"> <i class="fas fa-trash">
+                                                    </i>Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /.content -->
+    </div>
+@endsection
